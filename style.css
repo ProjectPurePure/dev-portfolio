@@ -1,632 +1,589 @@
-/* Global Reset & Base Styles */
+/* Base styles */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
-	margin: 0;
-	padding: 0;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-	font-family: 'Open Sans', cursive;
-	font-size: 14pt;
-	background-color: #f7d2f2;
-	padding: 10px; /* Provides spacing around the content */
-	margin: 0; /* Overrides default body margin */
-	/* Consider adding margin-top if content overlaps fixed navbar */
-	/* margin-top: 50px; Adjust based on navbar height */
+    margin: 0;
+    padding: 75px 10px 10px;
+    font-family: "Open Sans", sans-serif;
+    font-size: 14pt;
+    background-color: #f7d2f2;
+    color: #222;
+}
+
+/* Shared page width */
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
 }
 
 p {
-	padding: 0;
-	margin: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
-
-/* Utility Classes */
-.img-circle {
-	width: 150px; /* Size from second definition */
-	height: 150px; /* Size from second definition */
-	border-radius: 50%;
-	border: 3px solid #8d54be; /* Border color from second definition */
-	object-fit: cover; /* From second definition */
-	/* Note: The original CSS had two definitions. One had 'border: 3px solid white'. */
-	/* The second one (#header .img-circle) was more specific and likely intended. */
-	/* If you need the white border elsewhere, create a separate specific class. */
+a {
+    text-decoration: none;
 }
 
-/* Navigation Bar */
-/* Navbar container */
+/* Navigation */
 .navbar {
-  display: flex;
-  align-items: center;
-  background-color: #8d54be; 
-  padding: 10px 20px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 45px;
-  width: 100%;
-  box-sizing: border-box;
-  z-index: 100;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 55px;
+    padding: 0 20px;
+    background-color: #8d54be;
 }
 
-/* Hamburger button */
-.nav-toggle {
-  display: none;
-  font-size: 25pt;
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  margin-right: 15px;
-}
-
-/* Desktop nav links */
 .nav-links {
-  display: flex;
-  gap: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.nav-links a {
-  color: white;             /* force white text */
-  text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 5px;
-}
-
+.nav-links a,
 .nav-links a:visited {
-  color: white;             /* fix purple visited links */
+    display: block;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: white;
 }
 
 .nav-links a:hover {
-  background-color: #f8c75d;
-  color: black;
+    background-color: #f8c75d;
+    color: black;
+}
+
+.nav-toggle,
+.nav-close {
+    display: none;
+    padding: 0;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 25pt;
+    cursor: pointer;
 }
 
 .nav-close {
-  display: none;               /* hidden on desktop */
-  background: none;
-  border: none;
-  color: white;
-  font-size: 25pt;
-  position: absolute;
-  top: 15px;
-  left: 15px;                  /* inside menu, left-aligned */
-  cursor: pointer;
+    position: absolute;
+    top: 15px;
+    left: 20px;
 }
 
-/* Mobile menu */
-@media (max-width: 640px) {
-  
-  .nav-toggle {
-    display: block;         /* show hamburger */
-  }
-
-  .nav-links {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: -100%;            /* start off-screen left */
-    width: 100%;            /* full width of viewport */
-    height: 100vh;          /* full height */
-    background-color: #8d54be;
-    padding-top: 80px;
-    gap: 10px;
-    transition: left 0.3s ease;
-    z-index: 90;
-    overflow-y: auto; 
-  }
-
-  .nav-links.show {
-    left: 0;                /* slide in from left */
-  }
-
-  .nav-links a {
-    font-size: 18pt;
-    padding: 20px; /* <-- pushes links below the X close button */
-  }
-  .nav-close {
-    display: block;            /* show on mobile menu */
-  }
-
-/* Prevent body from scrolling */
 .no-scroll {
-  overflow: hidden;
-  height: 100vh; /* optional, ensures full-page height is fixed */
+    overflow: hidden;
 }
 
-  .navbar {
-    height: 55px; /* increase this to make the blue bar thicker */
-  }
-  
-}
-/* Default for desktops */
-#header {
-	padding: 40px 20px;
-	background-image: url("banner2.jpeg");
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	height: 300px; /* Or auto, depending on your layout */
-	z-index: 1;
-}
-
-
-/* Phones */
-@media (max-width: 640px) {
-	#header {
-		height: 250px;
-		padding: 50px 10px;
-	}
-}
-
-
-/* Header overlay for better contrast */
-#header::before {
-	content: "";
-	position: absolute;
-	inset: 0; /* Covers the entire element */
-	background: rgba(0, 0, 0, 0.0); /* semi-transparent overlay */
-	z-index: 0; /* Behind the content */
-	border-radius: inherit; /* Inherit border-radius if header has one */
-}
-
-
-
-#header p {
-  font-size: 25pt;
-  padding: 5px 20px;
-  font-weight: bold;
-  text-align: center;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
-  background-color: rgba(0, 0, 0, 0.6);
-  border-radius: 8px;
-  color: white;
-  display: inline-block;
-  margin: 0 auto;
-  position: relative; /* Add this line */
-  z-index: 2; /* Add this line to explicitly layer the text */
-}
-
-
-#header {
-	text-align: center;
-}
-
-/* General Section Styling */
+/* Shared section width, including pages without a main wrapper */
 .section {
-	background-color: #fff;
-	margin-bottom: 10px;
-	border-radius: 10px;
-	/* Common padding/margin will be set in media queries */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 12px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: white;
+    overflow-wrap: anywhere;
 }
 
 .section h1 {
-  font-size: 15pt;
-  color: #8d54be;
-  text-align: center;
-  padding: 20px 0;
-  margin: 0 0 20px 0;
-  position: relative; /* Add this line */
-  z-index: 2; /* Add this line to make sure the h1 is correctly layered */
-  /*
-  border-bottom: 4px dotted #8d54be; 
-  padding-bottom: 20px; 
-  /*Add padding to separate the border from the h3 */
-  
+    margin: 0 0 20px;
+    padding: 20px 0;
+    color: #8d54be;
+    font-size: 15pt;
+    text-align: center;
 }
 
-.section p {
-    position: relative;
-    z-index: 1; /* This will ensure paragraphs are selectable */
-}
-
-/*dotted borders*/
 .section h1 span {
-	border: 4px dotted #8d54be;
-	padding: 10px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px;
+    border: 4px dotted #8d54be;
 }
 
-/* Specific Content Styles */
+/* Profile header */
+#header {
+    position: relative;
+    padding: 40px 20px;
+    background-image: url("banner2.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+.img-circle {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border: 3px solid #8d54be;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#header p {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0;
+    padding: 5px 20px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 25pt;
+    font-weight: bold;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* About */
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 .code-snippet {
-	display: inline-block; /* Changed from inline for padding/border */
-	font-family: "Courier New", monospace;
-	font-size: 1.0em; /* Relative to parent font size */
-	color: #8d54be;
-	background-color: #f4f4f4;
-	padding: 5px 10px;
-	border-radius: 5px;
-	border: 1px solid #ddd;
-	box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
-	margin-top: 5px; /* Add some space */
-	margin-bottom: 5px; /* Add some space */
+    display: inline-block;
+    margin: 5px 0;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f4f4f4;
+    color: #8d54be;
+    font-family: "Courier New", monospace;
+    font-size: 1em;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .quote {
-	font-style: italic;
-	color: #2c3e50;
-	font-size: 1.0em; /* Relative to parent font size */
-	margin-top: 10px;
-	text-align: left;
+    margin-top: 10px;
+    color: #2c3e50;
+    font-style: italic;
 }
 
-.project-box {
-  border: 3px solid #f8c75d;
-  border-radius: 10px;
-  padding: 10px;
-  margin: 20px auto; /* 20px for top and bottom, 'auto' for left and right */
-  margin-left: 77px;  /* Adds a margin of 10 pixels on the left */
-  margin-right: 77px; /* Adds a margin of 10 pixels on the right */
-}
-
-/* Experience / Education List Styles */
+/* Experience, education, and project descriptions */
 dl {
-	/* Add padding/margin if needed */
-	padding-left: 0px; /* Example */
+    padding: 0;
 }
 
 dt {
-	margin-top: 10px; /* Space between entries */
+    margin-top: 20px;
+}
+
+dt:first-child {
+    margin-top: 0;
+}
+
+.resume-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.resume-row > * {
+    min-width: 0;
+}
+
+.resume-row > :last-child {
+    text-align: right;
 }
 
 dd {
-	margin-left: 20px; /* Indent details */
-	margin-bottom: 5px; /* Space below details */
-	line-height: 1.4; /* Improve readability */
+    margin: 5px 0 5px 20px;
+    line-height: 1.5;
 }
 
-/* Style for the floated span within dt */
-dt span {
-	float: right;
-	font-weight: normal; /* Adjust if needed */
-}
-
-.section {
-		padding: 20px;
-		margin-left: 150px;
-		margin-right: 150px;
-}
-
-
-
-/* Programming/Dev/Creative Tools List Styles */
-/* (Uses general dl/dd styles above) */
-/* Add specific styles if needed */
-
-
-/* Media Section */
-iframe,
-audio { /* Grouped selector */
-	display: block;
-	margin: 20px auto; /* Add vertical margin */
-	border: 3px solid #f8c75d;
-	width: 100%; /* Ensure responsiveness */
-	box-sizing: border-box; /* Include border in width calculation */
-	/* Explicit width/height removed for better responsiveness */
-	/* If fixed size needed, uncomment below */
-	height: 360px;
-}
-
-/* Contacts Section */
-#contacts {
-	text-align: center;
-	padding-bottom: 20px; /* Added padding */
-}
-
-#contacts h1 { /* Inherits .section h1 styles */
-	margin-bottom: 20px; /* More space after title */
-}
-
-#contacts div {
-	margin-bottom: 15px; /* Space between icons and text */
-}
-
-#contacts a {
-	text-decoration: none;
-	display: inline-block; /* Allows margin */
-	margin-left: 7px;
-	margin-right: 7px;
-}
-
-#contacts img {
-	height: 50px;
-	width: 50px;
-	vertical-align: middle; /* Align icons better if text wraps */
-}
-
-#contacts img:hover {
-	opacity: 0.8;
-}
-
-#contacts p {
-	/* Inherits base 'p' styles */
-	font-size: 12pt; /* Example: Adjust size if needed */
-	color: #555; /* Example: Adjust color if needed */
-}
-
-
-/* Copyright Footer */
-.copyright {
-	font-size: 14pt; /* Slightly larger than body */
-	text-align: center;
-	padding-top: 10px;
-	padding-bottom: 50px;
-	color: grey;
-}
-
-/* --- Media Queries --- */
-@media screen and (max-width: 1140px) { /* Adjusted breakpoint slightly */
-	.section {
-		padding: 15px;
-		/* No horizontal margins */
-		margin-left: 0;
-		margin-right: 0;
-	}
-	#header {
-		margin-top: 35px; /* Adjust header margin for smaller navbar height if needed */
-	}
-	dt span { /* Stack date/time below title on small screens */
-			float: none;
-			display: block;
-		font-size: 0.9em;
-		margin-top: 3px;
-		}
-
-		.project-box {
-  border: 3px solid #f8c75d;
-  border-radius: 10px;
-  padding: 10px;
-  margin: 20px auto; /* 20px for top and bottom, 'auto' for left and right */
-
-}
-#header img.img-circle { /* Specificity for the header image */
-	display: block;
-	width: 210px; /* Original size for header image */
-	height: 210px; /* Original size for header image */
-	margin: auto; /* Center the image */
-	border: 3px solid #8d54be; /* Original border for header image */
-}
-}
-
-/* Styles for Tablets/Desktops */
-@media screen and (min-width: 1140px) { /* Simplified breakpoint */
-
-
-}
-
-
-a {
-	text-decoration: none;
-}
-
-
-/* --- Styles for Two-Column Layout --- */
-
+/* Technology columns */
 .two-column-container {
-	display: flex; /* Enables Flexbox */
-	justify-content: space-between; /* Optional: Distributes space between columns */
-	gap: 20px; /* Adds space between the columns (adjust as needed) */
-	margin-top: 20px; /* Optional: Add some space above the columns */
-	flex-wrap: wrap; /* Allows columns to stack on smaller screens */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
 }
 
 .column {
-	flex: 1; /* Allows columns to grow and shrink equally */
-	min-width: 250px; /* Optional: Prevent columns from becoming too narrow */
-	/* Add padding, borders, or background if you want to style the columns */
-	padding: 15px;
-	/* border: 1px solid #ccc; /* Example border */
-	/* background-color: #f9f9f9; /* Example background */
+    min-width: 0;
+    padding: 15px;
 }
 
-/* Optional: Add specific styling for lists within columns */
 .column h2 {
-		margin-top: 0; /* Remove default top margin if needed */
+    margin-top: 0;
 }
 
 .column ul {
-	list-style: none; /* Remove default bullet points */
-	padding-left: 0; /* Remove default padding */
+    padding-left: 0;
+    list-style: none;
 }
 
 .column li {
-	margin-bottom: 8px; /* Space between list items */
+    margin-bottom: 8px;
 }
 
-/* --- Optional: Responsive Styling --- */
-/* If the screen is too small, stack the columns */
-@media (max-width: 640px) { /* Adjust breakpoint as needed */
-	.two-column-container {
-		flex-direction: column; /* Stack items vertically */
-	}
-	.column {
-			min-width: 100%; /* Allow columns to take full width when stacked */
-	}
-	
-	#header img.img-circle { /* Specificity for the header image */
-	display: block;
-	width: 160px; /* Original size for header image */
-	height: 160px; /* Original size for header image */
-	margin: auto; /* Center the image */
-	border: 3px solid #8d54be; /* Original border for header image */
-}
+/* Responsive 16:9 videos */
+.video-embed {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+    border: 3px solid #f8c75d;
 }
 
+/* Other media */
+audio {
+    display: block;
+    width: 100%;
+    margin: 20px auto;
+}
 
+/* Contacts */
+#contacts {
+    text-align: center;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.contact-links a {
+    display: inline-block;
+}
+
+#contacts img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+#contacts img:hover {
+    opacity: 0.8;
+}
+
+#contacts p {
+    color: #555;
+    font-size: 12pt;
+}
+
+/* Project cards */
+.project-box {
+    margin: 20px auto;
+    padding: 10px;
+    border: 3px solid #f8c75d;
+    border-radius: 10px;
+}
+
+.project-box dl {
+    margin: 0;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 10px;
+}
+
+.project-links img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* Document viewer */
 #docContainer {
-	width: 100%;
-	height: 400px;
-	position: relative;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
 }
 
 #docIframe {
-	width: 1000px;
-	height: 100%;
-	border: none;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 3px solid #f8c75d;
+    border-radius: 10px;
+}
+
+#fullscreenBtn,
+#exitFullscreenBtn {
+    position: absolute;
+    bottom: 10px;
+    z-index: 10;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    cursor: pointer;
 }
 
 #fullscreenBtn {
-	position: absolute;
-	bottom: 10px;
-	right: 30px;
-	z-index: 10;
-	padding: 8px 12px;
-	background-color: rgba(0, 0, 0, 0.7);
-	color: white;
-	border: none;
-	border-radius: 5px;
-	cursor: pointer;
+    right: 30px;
 }
 
 #exitFullscreenBtn {
-	position: absolute;
-	bottom: 10px;
-	right: 68px;
-	z-index: 10;
-	padding: 8px 12px;
-	background-color: rgba(0, 0, 0, 0.7);
-	color: white;
-	border: none;
-	border-radius: 5px;
-	cursor: pointer;
+    right: 68px;
 }
 
-/* === Commented Out Unused Styles (Based on provided HTML) === */
-/* If these are used in other pages, uncomment them. */
-
-/*
-table {
-	width: 100%;
-	font-size: 11pt;
+/* Footer */
+.copyright {
+    padding: 10px 10px 50px;
+    color: grey;
+    font-size: 14pt;
+    text-align: center;
 }
 
-table,
-th,
-td {
-	border: 2px solid #cecece;
-	border-collapse: collapse;
-	text-align: center;
-	table-layout: fixed;
+/* Mobile navigation */
+@media (max-width: 760px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        z-index: 110;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 80px 0 20px;
+        background-color: #8d54be;
+        overflow-y: auto;
+        transition: left 0.3s ease;
+    }
+
+    .nav-links.show {
+        left: 0;
+    }
+
+    .nav-links a {
+        padding: 20px;
+        font-size: 18pt;
+    }
+
+    .nav-close {
+        display: block;
+    }
 }
 
-.selected {
-	background-color: #f36f48;
-	font-weight: bold;
-	color: white;
+/* Smaller screens */
+@media (max-width: 640px) {
+    body {
+        font-size: 12pt;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    #header {
+        padding: 30px 10px;
+    }
+
+    #header p {
+        font-size: 22pt;
+    }
+
+    .resume-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .resume-row > :last-child {
+        text-align: left;
+    }
+
+    dd {
+        margin-left: 12px;
+    }
+
+    .two-column-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .column {
+        padding: 5px;
+    }
 }
 
-li {
-	margin-bottom: 15px;
-	font-weight: bold;
+/* Document viewer */
+#docContainer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 400px;
 }
 
-progress {
-	width: 70%;
-	height: 20px;
-	color: #f8c75d;
-	background: #efefef;
-	border: none; // Add this for consistency
-	border-radius: 10px; // Optional: round corners
+#docIframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: 3px solid #f8c75d;
+    border-radius: 10px;
+    background-color: white;
 }
 
-progress::-webkit-progress-bar {
-	background: #efefef;
-	border-radius: 10px; // Optional: round corners
+/* Fullscreen container */
+#docContainer:fullscreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: #f7d2f2;
 }
 
-progress::-webkit-progress-value {
-	background: #f8c75d;
-	border-radius: 10px; // Optional: round corners
+/* Center the viewer at a readable width */
+#docContainer:fullscreen #docIframe {
+    flex: 0 1 900px;
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
 }
 
-progress::-moz-progress-bar {
-	color: #f8c75d;
-	background: #efefef;
-	border-radius: 10px; // Optional: round corners
+/* Viewer controls */
+#fullscreenBtn,
+#exitFullscreenBtn {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    cursor: pointer;
 }
 
-hr {
-	border: 0;
-	height: 1px;
-	background: #f36f48;
+/* Show the appropriate control */
+#exitFullscreenBtn {
+    display: none;
 }
 
-form {
-	text-align: center;
-	margin-top: 0;
+#docContainer:fullscreen #fullscreenBtn {
+    display: none;
 }
 
-.submit {
-	background-color: #3fb6b2;
-	padding: 12px 45px;
-	border-radius: 5px;
-	cursor: pointer;
-	color: #ffffff;
-	border: none;
-	outline: none;
-	margin: 0;
-	font-weight: bold;
+#docContainer:fullscreen #exitFullscreenBtn {
+    display: block;
 }
 
-.submit:hover {
-	background-color: #43a09d;
+/* Teaching-material viewers: each course has its own fullscreen controls. */
+.embed-viewer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 600px;
 }
 
-textarea {
-	height: 100px;
+.embed-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: 3px solid #f8c75d;
+    border-radius: 10px;
+    background-color: white;
 }
 
-input,
-textarea {
-	margin-bottom: 10px;
-	font-size: 11pt;
-	padding: 15px 10px 10px;
-	border: 1px solid #cecece;
-	background-color: #efefef;
-	color: #787575;
-	border-radius: 5px;
-	width: 70%;
-	outline: none;
-	box-sizing: border-box; // Recommended for padding/border inclusion
+.embed-viewer:fullscreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background-color: #f7d2f2;
 }
 
-.face {
-	transform: scale(0.4);
-	margin: 0 auto;
-	display: block;
-	margin-top: -35px;
-	margin-bottom: -25px;
-}
-*/
-
-/* Page transition styles - Keep if used for multi-page effects */
-/*
-.page {
-	width: 100vw;
-	height: 100vh;
-	position: fixed;
-	top: 0;
-	left: -100vw;
-	overflow-y: auto;
-	z-index: 0;
-	background-color: #f7d2f2;
-	transition: left 0.5s ease-in-out; // Added transition
+.embed-viewer:fullscreen .embed-frame {
+    flex: 0 1 900px;
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
 }
 
-.page:target {
-	left: 0vw;
-	z-index: 1;
+.viewer-button {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
 }
-*/
 
-/* Redundant body selector, conflicts with tag selector */
-/*
-.body {
-	margin: 0em;
+.viewer-button:hover {
+    background-color: rgba(0, 0, 0, 0.85);
 }
-*/
+
+.viewer-button:focus-visible {
+    outline: 3px solid #f8c75d;
+    outline-offset: 3px;
+}
+
+.viewer-exit {
+    display: none;
+}
+
+.embed-viewer:fullscreen .viewer-enter {
+    display: none;
+}
+
+.embed-viewer:fullscreen .viewer-exit {
+    display: grid;
+}

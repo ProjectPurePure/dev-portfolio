@@ -1,25 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="favicon.ico">
 
     <title>Portfolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Handlee" rel="stylesheet" />
+
+    <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
         href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet"
+    />
 </head>
 
 <body>
-    <nav class="navbar">
-        <button class="nav-toggle" onclick="toggleMenu()">&#9776;</button>
+    <nav class="navbar" aria-label="Main navigation">
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation"
+            onclick="toggleMenu()">
+            &#9776;
+        </button>
+
         <div class="nav-links">
-            <button class="nav-close" onclick="toggleMenu()">&#10006;</button>
+            <button
+                class="nav-close"
+                type="button"
+                aria-label="Close navigation"
+                onclick="toggleMenu()">
+                &#10006;
+            </button>
+
             <a href="index.html">🏠 Home</a>
             <a href="projects.html">🖥️ Coding Projects</a>
             <a href="materials.html">🎒 Teaching Material</a>
@@ -28,166 +46,235 @@
 
     <main>
         <header id="header" class="section">
-            <img alt="avatar" class="img-circle" src="profile.jpg" onerror="this.style.display='none'" />
-            <br />
+            <img
+                alt="Gabrielle Pham"
+                class="img-circle"
+                src="profile.jpg"
+                onerror="this.style.display='none'"
+            />
+
             <p>Gabrielle Pham</p>
         </header>
+
         <section class="section">
             <h1><span>About Me</span></h1>
+
             <strong>👩‍💻 A Journey Towards Front-End Development</strong>
-            <p> Computer Science graduate and aspiring Developer
+
+            <p>
+                Computer Science graduate and aspiring Developer
                 interested in C++ and Game Engines like Unity and Unreal.
                 I leverage a unique blend of programming and creative
                 discipline rooted in music and digital
                 arts to build passionate projects.
             </p>
-            <pre><code class="code-snippet">
-while (self.trying) {
+
+            <pre><code class="code-snippet">while (self.trying) {
   self.reflect();
   self.grow();
-}
-</code>
-</pre>
+}</code></pre>
+
             <p class="quote">
                 💖 "Love is patient, love is kind." — 1 Corinthians 13:4
             </p>
         </section>
+
         <section class="section">
             <h1><span>Experience</span></h1>
+
             <dl>
-
-
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Technology Instructor</strong>
                         <strong>Jun 2026 - Present</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>Black Rocket Productions</i>
                         <i>Rockville, MD/Remote</i>
                     </div>
                 </dt>
-                <dd>· Taught STEM and technology courses covering game development, programming, and
-                    digital design for K-12 students.</dd>
-                <dd>· Guided students through hands-on projects, providing technical support, troubleshooting, and
-                    individualized instruction.</dd>
-                <dd>· Supported lead instructors in explaining coding concepts, managing classroom activities, and
-                    encouraging student engagement.</dd>
-                <dd>· Collaborated with instructors to create an interactive learning environment and help students
-                    complete technology projects.</dd>
+
+                <dd>
+                    · Taught STEM and technology courses covering game
+                    development, programming, and digital design for K-12 students.
+                </dd>
+                <dd>
+                    · Guided students through hands-on projects, providing
+                    technical support, troubleshooting, and individualized instruction.
+                </dd>
+                <dd>
+                    · Supported lead instructors in explaining coding concepts,
+                    managing classroom activities, and encouraging student engagement.
+                </dd>
+                <dd>
+                    · Collaborated with instructors to create an interactive
+                    learning environment and help students complete technology projects.
+                </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Level Designer</strong>
                         <strong>Mar 2022 - Sep 2024</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>bobaface</i>
                         <i>Remote</i>
                     </div>
                 </dt>
-                <dd>· Devised missions, challenges, or puzzles to be encountered in game play in Unity and C#.</dd>
-                <dd>· Balanced and adjust gameplay experiences to ensure the critical and commercial success of the
-                    game.</dd>
-                <dd>· Collaborated with artists to achieve appropriate visual style using Git version control and Figma.
+
+                <dd>
+                    · Devised missions, challenges, or puzzles to be encountered
+                    in game play in Unity and C#.
+                </dd>
+                <dd>
+                    · Balanced and adjust gameplay experiences to ensure the
+                    critical and commercial success of the game.
+                </dd>
+                <dd>
+                    · Collaborated with artists to achieve appropriate visual
+                    style using Git version control and Figma.
                 </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>CMSC411 Teaching Assistant</strong>
                         <strong>Aug 2021 - Dec 2021</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>UMD Department of Computer Science</i>
                         <i>College Park, MD</i>
                     </div>
                 </dt>
-                <dd>· Held regular office hours to provide one-on-one and assist with coursework.</dd>
-                <dd>· Responded promptly to student questions via email, in-person, Piazza to facilitate understanding
-                    and academic success.</dd>
-                <dd>· Assisted with grading assignments and exams by providing constructive feedback using Gradescope.
+
+                <dd>
+                    · Held regular office hours to provide one-on-one and
+                    assist with coursework.
+                </dd>
+                <dd>
+                    · Responded promptly to student questions via email,
+                    in-person, Piazza to facilitate understanding and academic success.
+                </dd>
+                <dd>
+                    · Assisted with grading assignments and exams by providing
+                    constructive feedback using Gradescope.
                 </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Data Science Intern</strong>
                         <strong>Jun 2021 – Aug 2021</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>Coop. Inst. for Satellite Earth Sys. Studies</i>
                         <i>Greenbelt, MD</i>
                     </div>
                 </dt>
-                <dd>· Developed a 3D visualization tool for examining hydrological extremes using Python and Jupyter
-                    Notebook.</dd>
-                <dd>· Cleaned and manipulated raw data using statistical software using cartopy and netCDF.</dd>
-                <dd>· Created visualizations to convey the results of data analysis using numpy, pandas, matplot, and
-                    plotly.</dd>
+
+                <dd>
+                    · Developed a 3D visualization tool for examining hydrological
+                    extremes using Python and Jupyter Notebook.
+                </dd>
+                <dd>
+                    · Cleaned and manipulated raw data using statistical software
+                    using cartopy and netCDF.
+                </dd>
+                <dd>
+                    · Created visualizations to convey the results of data analysis
+                    using numpy, pandas, matplot, and plotly.
+                </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Game Dev Intern</strong>
                         <strong>Dec 2020 - Jun 2021</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>CHOYCES Educational Tutoring</i>
                         <i>Remote</i>
                     </div>
                 </dt>
-                <dd>· Developed games using Unity for young students to learn about math, reading, and science.</dd>
+
+                <dd>
+                    · Developed games using Unity for young students to learn
+                    about math, reading, and science.
+                </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Engagement Intern</strong>
                         <strong>Aug 2020 - Dec 2020</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
-                        <i>Esports & Game Design Collective</i>
+
+                    <div class="resume-row">
                         <i>Remote</i>
+                        <i>Esports &amp; Game Design Collective</i>
                     </div>
                 </dt>
-                <dd>· Helped with community engagement, online events, workshops on Discord related to the gaming
-                    industry.</dd>
+
+                <dd>
+                    · Helped with community engagement, online events,
+                    workshops on Discord related to the gaming industry.
+                </dd>
 
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Peer Mentor</strong>
                         <strong>Aug 2019 - May 2020</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>FIRE Undergraduate Research</i>
                         <i>College Park, MD</i>
                     </div>
                 </dt>
-                <dd>· Explored various CS topics like VR/AR/ML and how they apply to art and museum experiences.</dd>
-                <dd>· Helped students with assignment assistance, grade projects, and give feedback on project
-                    proposals.</dd>
+
+                <dd>
+                    · Explored various CS topics like VR/AR/ML and how they
+                    apply to art and museum experiences.
+                </dd>
+                <dd>
+                    · Helped students with assignment assistance, grade projects,
+                    and give feedback on project proposals.
+                </dd>
             </dl>
         </section>
+
         <section class="section">
             <h1><span>Education</span></h1>
+
             <dl>
                 <dt>
-                    <div style="display: flex; justify-content: space-between">
+                    <div class="resume-row">
                         <strong>Bachelor of Science in Computer Science</strong>
                         <strong>Sep 2018 - May 2022</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between">
+
+                    <div class="resume-row">
                         <i>University of Maryland – College Park</i>
                         <i>College Park, Maryland</i>
                     </div>
                 </dt>
-                <dd>· Coursework: Linear Algebra, Computer Architecture, Android Development, Algorithm Design, Computer
-                    Vision, Computer Graphics, Advanced Data Structures, React Development</dd>
+
+                <dd>
+                    · Coursework: Linear Algebra, Computer Architecture,
+                    Android Development, Algorithm Design, Computer Vision,
+                    Computer Graphics, Advanced Data Structures, React Development
+                </dd>
             </dl>
         </section>
 
-
         <section class="section">
             <h1><span>Technologies</span></h1>
+
             <div class="two-column-container">
                 <div class="column" id="languages-column">
                     <h2>Coding Languages</h2>
+
                     <ul>
                         <li>☕ Java</li>
                         <li>⚪ C</li>
@@ -202,6 +289,7 @@ while (self.trying) {
 
                 <div class="column" id="tools-column">
                     <h2>Tools</h2>
+
                     <ul>
                         <li>⚛️ React</li>
                         <li>🎮 Unity</li>
@@ -218,31 +306,57 @@ while (self.trying) {
                 </div>
             </div>
         </section>
+
         <section class="section">
             <h1><span>Try Sololearn!</span></h1>
-            <iframe src="https://www.youtube.com/embed/Q6_5InVJZ88" allowfullscreen frameborder="0"></iframe>
+
+            <iframe
+                class="video-embed"
+                src="https://www.youtube.com/embed/Q6_5InVJZ88"
+                title="SoloLearn: Anything Coding"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
         </section>
+
         <section class="section" id="contacts">
             <h1><span>Other Sites and Contacts</span></h1>
-            <div>
+
+            <div class="contact-links">
                 <a href="https://www.linkedin.com/in/gtkpham">
-                    <img alt="💼" src="Linkedin.png"
-                        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png'" />
+                    <img
+                        alt="LinkedIn"
+                        src="Linkedin.png"
+                        onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png'"
+                    />
                 </a>
+
                 <a href="https://github.com/PurePureMilk">
-                    <img alt="🐱" src="github.png"
-                        onerror="this.src='https://www.iconsdb.com/icons/preview/purple/github-9-xxl.png'" />
+                    <img
+                        alt="GitHub"
+                        src="github.png"
+                        onerror="this.onerror=null; this.src='https://www.iconsdb.com/icons/preview/purple/github-9-xxl.png'"
+                    />
                 </a>
+
                 <a href="https://www.sololearn.com/Profile/544495/?ref=app">
-                    <img alt="👩‍💻" src="https://blob.sololearn.com/avatars/sololearn.png" />
+                    <img
+                        alt="SoloLearn"
+                        src="https://blob.sololearn.com/avatars/sololearn.png"
+                    />
                 </a>
             </div>
+
             <p>projectpurepure@gmail.com</p>
         </section>
     </main>
+
     <footer>
-        <div class="copyright">Made with ❤️ with Sololearn</div>
+        <div class="copyright">
+            Made with ❤️ with Sololearn
+        </div>
     </footer>
+
     <script src="main.js"></script>
 </body>
 

@@ -1,8 +1,10 @@
+/** Yellow gradient sweeping behind the content: marks AI at work, such as analyzing or scoring. */
 /*
  * These rules are pulled in on every page of teacher.desmos.com and student.desmos.com
  *
  * Some of these rules do not belong in the API
  */
+/** Yellow gradient sweeping behind the content: marks AI at work, such as analyzing or scoring. */
 input.blue-outline,
 textarea.blue-outline,
 input.red-outline,
@@ -351,6 +353,11 @@ textarea.red-outline:focus {
   background: var(--button-red-background-color-active, #420e00);
 }
 
+[data-focus-quiet] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /*
  * segmented-control-layout-single-row() puts items in a single row
  *
@@ -375,14 +382,14 @@ textarea.red-outline:focus {
   align-items: center;
 }
 .dcg-segmented-control-layout .dcg-segmented-control-btn:not(.dcg-multiple-choice) {
-  color: var(--segmented-control-button-font-color, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color, var(--amp-body-color, #20242f));
   padding: var(--segmented-control-button-padding, 0 4px);
   font-weight: var(--segmented-control-button-font-weight);
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
   border-radius: 0;
 }
 .dcg-segmented-control-layout .dcg-segmented-control-btn:not(.dcg-multiple-choice).dcg-hovered:not(.dcg-selected) {
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
   border-color: var(--segmented-control-button-border-color-hover, #9c0d63);
   background: var(--segmented-control-button-background-color-hover);
 }
@@ -429,7 +436,7 @@ textarea.red-outline:focus {
   height: 100%;
 }
 .dcg-segmented-control-layout .dcg-segmented-control-btn .btn {
-  color: var(--segmented-control-button-font-color, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color, var(--amp-body-color, #20242f));
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
   border-radius: 0;
   width: 100%;
@@ -441,10 +448,10 @@ textarea.red-outline:focus {
 }
 .dcg-segmented-control-layout .dcg-segmented-control-btn .btn:active, .dcg-segmented-control-layout .dcg-segmented-control-btn .btn[data-state=active] {
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
 }
 .dcg-segmented-control-layout .dcg-segmented-control-btn:not(.dcg-selected) .btn:hover {
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
   border-color: var(--segmented-control-button-border-color-hover, #9c0d63);
   background: var(--segmented-control-button-background-color-hover, #fff);
 }
@@ -500,14 +507,14 @@ textarea.red-outline:focus {
   align-items: center;
 }
 .dcg-segmented-control-grid .dcg-segmented-control-btn:not(.dcg-multiple-choice) {
-  color: var(--segmented-control-button-font-color, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color, var(--amp-body-color, #20242f));
   padding: var(--segmented-control-button-padding, 0 4px);
   font-weight: var(--segmented-control-button-font-weight);
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
   border-radius: 0;
 }
 .dcg-segmented-control-grid .dcg-segmented-control-btn:not(.dcg-multiple-choice).dcg-hovered:not(.dcg-selected) {
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
   border-color: var(--segmented-control-button-border-color-hover, #9c0d63);
   background: var(--segmented-control-button-background-color-hover);
 }
@@ -554,7 +561,7 @@ textarea.red-outline:focus {
   height: 100%;
 }
 .dcg-segmented-control-grid .dcg-segmented-control-btn .btn {
-  color: var(--segmented-control-button-font-color, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color, var(--amp-body-color, #20242f));
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
   border-radius: 0;
   width: 100%;
@@ -566,10 +573,10 @@ textarea.red-outline:focus {
 }
 .dcg-segmented-control-grid .dcg-segmented-control-btn .btn:active, .dcg-segmented-control-grid .dcg-segmented-control-btn .btn[data-state=active] {
   border: var(--segmented-control-button-border, 1px solid #bdbdbd);
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
 }
 .dcg-segmented-control-grid .dcg-segmented-control-btn:not(.dcg-selected) .btn:hover {
-  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #3b3b3b));
+  color: var(--segmented-control-button-font-color-hover, var(--amp-body-color, #20242f));
   border-color: var(--segmented-control-button-border-color-hover, #9c0d63);
   background: var(--segmented-control-button-background-color-hover, #fff);
 }
@@ -692,6 +699,11 @@ html.no-scroll {
   overflow-y: hidden;
 }
 
+.seo-content img {
+  max-width: 100%;
+  height: auto;
+}
+
 body {
   width: 100%;
   overflow-x: hidden;
@@ -791,15 +803,15 @@ textarea {
 }
 
 .amp-styles a.menu-item-gray {
-  color: var(--amp-body-color, #3b3b3b);
+  color: var(--amp-body-color, #20242f);
   text-decoration: none;
 }
 .amp-styles a.menu-item-gray:hover, .amp-styles a.menu-item-gray:focus-visible {
-  color: var(--amp-body-color, #3b3b3b);
+  color: var(--amp-body-color, #20242f);
   text-decoration: none;
 }
 .amp-styles a.menu-item-gray.dcg-depressed {
-  color: var(--amp-text-color-dark, #080808);
+  color: var(--amp-text-color-dark, black);
 }
 .amp-styles a.menu-item-gray.selected {
   color: #9c0d63;
@@ -826,7 +838,7 @@ textarea {
   font-size: 110%;
   padding: 5px 0;
   margin: 5px 0;
-  color: var(--amp-body-color, #3b3b3b);
+  color: var(--amp-body-color, #20242f);
   display: block;
   text-decoration: none;
 }
@@ -837,8 +849,8 @@ textarea {
   border-bottom: 3px solid #bdbdbd;
 }
 .menu-item-gray.dcg-depressed {
-  color: var(--amp-text-color-dark, #080808);
-  border-bottom: 3px solid var(--amp-body-color, #3b3b3b);
+  color: var(--amp-text-color-dark, black);
+  border-bottom: 3px solid var(--amp-body-color, #20242f);
 }
 .menu-item-gray.selected {
   color: #9c0d63;
@@ -1013,10 +1025,6 @@ textarea {
 .rtl-layout {
   direction: rtl;
 }
-.rtl-layout .rtl-back-arrow-container {
-  transform: scale(-1, 1);
-  display: inline-block;
-}
 .rtl-layout .dcg-mq-root-block,
 .rtl-layout .dcg-container {
   direction: ltr;
@@ -1039,7 +1047,7 @@ textarea {
   align-items: center;
 }
 .halo-icon-button:not(.dark-background) {
-  color: #676767;
+  color: #444c63;
 }
 .halo-icon-button:not(.dark-background).dcg-hovered:not([aria-disabled=true]) {
   background: rgba(0, 0, 0, 0.05);
@@ -1116,4 +1124,10 @@ textarea {
 }
 .amp-styles .page-error-message p {
   font-size: 120%;
+}
+
+.theme-educator h1,
+.theme-educator .h1 {
+  --amp-heading-font: "amplify", sans-serif !important;
+  font-weight: 700 !important;
 }

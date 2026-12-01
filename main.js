@@ -1,48 +1,59 @@
-// Navbar toggle
+// Navigation used by all three portfolio pages.
 function toggleMenu() {
-  const links = document.querySelector('.nav-links');
-  links.classList.toggle('show');
+    const links = document.querySelector(".nav-links");
+
+    if (!links) {
+        return;
+    }
+
+    const isOpen = links.classList.toggle("show");
+    document.body.classList.toggle("no-scroll", isOpen);
 }
 
-// Any other JavaScript can go here
-// Example: Fullscreen iframe button
-function openFullscreen() {
-  const container = document.getElementById("docContainer");
-  if (container.requestFullscreen) {
-    container.requestFullscreen();
-  } else if (container.webkitRequestFullscreen) { /* Safari */
-    container.webkitRequestFullscreen();
-  } else if (container.msRequestFullscreen) { /* IE11 */
-    container.msRequestFullscreen();
-  }
+let fullscreenReturnFocus = null;
+
+// Course buttons pass their viewer ID. The existing Google Doc button
+// can keep calling openFullscreen() without an argument.
+async function openFullscreen(target = "docContainer") {
+    const container = typeof target === "string"
+        ? document.getElementById(target)
+        : target;
+
+    if (!container || document.fullscreenElement) {
+        return;
+    }
+
+    fullscreenReturnFocus = document.activeElement;
+
+    try {
+        await container.requestFullscreen();
+
+        const closeButton = container.querySelector(
+            ".viewer-exit, #exitFullscreenBtn"
+        );
+        closeButton?.focus({ preventScroll: true });
+    } catch (error) {
+        fullscreenReturnFocus = null;
+        console.error("Could not open fullscreen:", error);
+    }
 }
 
-function exitFullscreen() {
-  if (document.exitFullscreen) {
-    document.exitFullscreen();
-  } else if (document.webkitExitFullscreen) { /* Safari */
-    document.webkitExitFullscreen();
-  } else if (document.msExitFullscreen) { /* IE11 */
-    document.msExitFullscreen();
-  }
+async function exitFullscreen() {
+    if (!document.fullscreenElement) {
+        return;
+    }
+
+    try {
+        await document.exitFullscreen();
+    } catch (error) {
+        console.error("Could not exit fullscreen:", error);
+    }
 }
 
-function toggleMenu() {
-  const links = document.querySelector('.nav-links');
-  links.classList.toggle('show');
-  
-  // Lock/unlock background scrolling
-  document.body.classList.toggle('no-scroll');
-  
-  const navLinks = document.getElementById('navLinks');
-
-function openNav() {
-  navLinks.classList.add('show');
-  document.body.classList.add('no-scroll'); // prevent background scrolling
-}
-
-function closeNav() {
-  navLinks.classList.remove('show');
-  document.body.classList.remove('no-scroll'); // allow background scrolling again
-}
-}
+// Restore focus after either the X button or the browser's Escape action.
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && fullscreenReturnFocus) {
+        fullscreenReturnFocus.focus({ preventScroll: true });
+        fullscreenReturnFocus = null;
+    }
+});

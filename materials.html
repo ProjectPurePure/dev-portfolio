@@ -1,25 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="favicon.ico">
-    
-    <title>Portfolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Handlee" rel="stylesheet" />
+    <link rel="icon" href="favicon.ico" />
+
+    <title>Course Material | Gabrielle Pham</title>
+
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet"
+    />
 </head>
 
 <body>
-    <nav class="navbar">
-        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    <nav class="navbar" aria-label="Main navigation">
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation"
+            onclick="toggleMenu()">
+            ☰
+        </button>
+
         <div class="nav-links">
-            <button class="nav-close" onclick="toggleMenu()">✖</button>
+            <button
+                class="nav-close"
+                type="button"
+                aria-label="Close navigation"
+                onclick="toggleMenu()">
+                ✖
+            </button>
+
             <a href="index.html">🏠 Home</a>
             <a href="projects.html">🖥️ Coding Projects</a>
             <a href="materials.html">🎒 Teaching Material</a>
@@ -28,39 +44,95 @@
 
     <main>
         <header id="header" class="section">
-            <img alt="" class="img-circle" src="profile2.png" onerror="this.style.display='none'">
-            <br>
+            <img
+                alt="Gabrielle Pham"
+                class="img-circle"
+                src="profile2.png"
+                onerror="this.style.display='none'"
+            />
             <p>Course Material</p>
         </header>
+
         <section class="section">
             <h1>
                 <span>
-                    <a href="https://classroom.amplify.com/collection/6891a194065c8d328a425579" target="_blank">
+                    <a
+                        href="https://classroom.amplify.com/collection/6891a194065c8d328a425579"
+                        target="_blank"
+                        rel="noopener">
                         👩‍💻 AP Comp Sci Principles
                     </a>
                 </span>
             </h1>
-            <div id="docContainer" style="height: 600px">
-                <iframe id="docIframe" style="border: 3px solid #f8c75d; border-radius: 10px;"
+
+            <div class="embed-viewer" id="ap-csp-viewer">
+                <iframe
+                    class="embed-frame"
+                    title="AP Computer Science Principles course materials"
                     src="AP CSP • Activities by Amplify Classroom.html">
                 </iframe>
+
+                <button
+                    class="viewer-button viewer-enter"
+                    type="button"
+                    aria-label="Open AP Computer Science Principles fullscreen"
+                    aria-controls="ap-csp-viewer"
+                    title="Open fullscreen"
+                    onclick="openFullscreen('ap-csp-viewer')">
+                    ⛶
+                </button>
+
+                <button
+                    class="viewer-button viewer-exit"
+                    type="button"
+                    aria-label="Exit fullscreen"
+                    title="Exit fullscreen"
+                    onclick="exitFullscreen()">
+                    ✕
+                </button>
             </div>
         </section>
+
         <section class="section">
             <h1>
                 <span>
-                    <a href="https://classroom.amplify.com/collection/689295504c73f5290f6f50e4" target="_blank">
-                        🏗️ Foundations of Tech
+                    <a
+                        href="https://classroom.amplify.com/collection/65f79fc22e1a6ff1749b8052"
+                        target="_blank"
+                        rel="noopener">
+                        🏗️ Intro to Tech
                     </a>
                 </span>
             </h1>
-            <div id="docContainer" style="height: 600px">
-                <iframe id="docIframe" style="border: 3px solid #f8c75d; border-radius: 10px;"
-                    src="FOT • Activities by Amplify Classroom.html">
+
+            <div class="embed-viewer" id="intro-tech-viewer">
+                <iframe
+                    class="embed-frame"
+                    title="Introduction to Engineering and Technology course materials"
+                    src="Tech • Activities by Amplify Classroom.html">
                 </iframe>
+
+                <button
+                    class="viewer-button viewer-enter"
+                    type="button"
+                    aria-label="Open Intro to Tech fullscreen"
+                    aria-controls="intro-tech-viewer"
+                    title="Open fullscreen"
+                    onclick="openFullscreen('intro-tech-viewer')">
+                    ⛶
+                </button>
+
+                <button
+                    class="viewer-button viewer-exit"
+                    type="button"
+                    aria-label="Exit fullscreen"
+                    title="Exit fullscreen"
+                    onclick="exitFullscreen()">
+                    ✕
+                </button>
             </div>
         </section>
-        </main>
+    </main>
 
     <script src="main.js"></script>
 </body>
