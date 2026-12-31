@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music and Arts | Gabrielle Pham</title>
+    <script type="text/javascript" nonce="c005c42e9dae4e559aa7d48ae76"
+        src="//local.adguard.org?ts=1798736580142&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_000000005ae49212bde3226a6c995d8b%26fn%3Dmusic-arts-updated.html%26cd%3Dattachment%26ts%3D499649%26p%3Dfs%26cid%3D1%26sig%3D65a82225f6adefc315eed004769f782b0e315ea72e8946963ba4c9a373a78288%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+    <script type="text/javascript" nonce="c005c42e9dae4e559aa7d48ae76"
+        src="//local.adguard.org?ts=1798736580142&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css"
+        onerror="this.onerror=null;this.href='https://projectpurepure.github.io/dev-portfolio/style.css';" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Open+Sans:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        /* Match the existing portfolio template. */
+        .nav-links a[aria-current="page"]:hover {
+            color: #222;
+        }
+
+        #header {
+            background-color: #f7d2f2;
+            background-image: url("banner2.jpeg"), url("https://projectpurepure.github.io/dev-portfolio/banner2.jpeg");
+        }
+
+        .gallery-fallback {
+            text-align: center;
+            font-size: 12pt;
+            margin: 14px 0 0;
+        }
+
+        .gallery-fallback a {
+            color: #63419a;
+            text-decoration: underline;
+        }
+
+        .gallery-fallback a:hover {
+            color: #8d54be;
+        }
+
+        #colors-gallery-viewer:fullscreen .embed-frame,
+        #youtube-playlist-viewer:fullscreen .embed-frame {
+            max-width: none;
+            flex: 1 1 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Main navigation">
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="portfolio-nav"
+            aria-expanded="false" onclick="toggleMenu()">
+            ☰
+        </button>
+        <div class="nav-links" id="portfolio-nav">
+            <button class="nav-close" type="button" aria-label="Close navigation" onclick="toggleMenu()">
+                ✖
+            </button>
+            <a href="index.html" data-portfolio-link>🏠 Home</a>
+            <a href="projects.html" data-portfolio-link>🖥️ Coding Projects</a>
+            <a href="materials.html" data-portfolio-link>🎒 Teaching Material</a>
+            <a href="music-arts.html" aria-current="page">🎭 Music and Arts</a>
+        </div>
+    </nav>
+
+    <main>
+        <header id="header" class="section">
+            <img alt="Gabrielle Pham" class="img-circle" src="profile2.png"
+                onerror="this.onerror=null;this.src='https://projectpurepure.github.io/dev-portfolio/profile2.png';" />
+            <p>Music and Arts</p>
+        </header>
+
+        <section class="section" aria-labelledby="colors-gallery-title">
+            <h1 id="colors-gallery-title">
+                <span>
+                    <a href="https://www.colorslive.com/artist/purepuremilk" target="_blank" rel="noopener noreferrer">
+                        🎨 Colors Live Gallery
+                    </a>
+                </span>
+            </h1>
+
+            <div class="embed-viewer" id="colors-gallery-viewer">
+                <iframe class="embed-frame" title="PurePureMilk – Colors Live Gallery"
+                    src="https://www.colorslive.com/artist/purepuremilk"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+                <button class="viewer-button viewer-enter" type="button"
+                    aria-label="Open Colors Live Gallery fullscreen" aria-controls="colors-gallery-viewer"
+                    title="Open fullscreen" onclick="openFullscreen('colors-gallery-viewer')">
+                    ⛶
+                </button>
+                <button class="viewer-button viewer-exit" type="button" aria-label="Exit fullscreen"
+                    title="Exit fullscreen" onclick="exitFullscreen()">
+                    ✕
+                </button>
+            </div>
+
+        </section>
+
+        <section class="section" aria-labelledby="youtube-playlist-title">
+            <h1 id="youtube-playlist-title">
+                <span>
+                    <a href="https://www.youtube.com/playlist?list=PLmWXxzaUpWjunsHN10XXXGnOnbWccdORF" target="_blank"
+                        rel="noopener noreferrer">
+                        🎵 YouTube Playlist
+                    </a>
+                </span>
+            </h1>
+
+            <div class="embed-viewer" id="youtube-playlist-viewer">
+                <iframe class="embed-frame" title="YouTube Playlist Gallery" src="youtube-widget.html" allowfullscreen>
+                </iframe>
+                <button class="viewer-button viewer-enter" type="button" aria-label="Open YouTube Playlist fullscreen"
+                    aria-controls="youtube-playlist-viewer" title="Open fullscreen"
+                    onclick="openFullscreen('youtube-playlist-viewer')">
+                    ⛶
+                </button>
+                <button class="viewer-button viewer-exit" type="button" aria-label="Exit fullscreen"
+                    title="Exit fullscreen" onclick="exitFullscreen()">
+                    ✕
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // Same navigation behavior as the other pages, self-contained for this file.
+        function toggleMenu() {
+            const links = document.getElementById('portfolio-nav');
+            const isOpen = links.classList.toggle('show');
+            document.body.classList.toggle('no-scroll', isOpen);
+            document.querySelector('.nav-toggle').setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) document.querySelector('.nav-close').focus();
+            else document.querySelector('.nav-toggle').focus();
+        }
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('portfolio-nav').classList.contains('show')) {
+                toggleMenu();
+            }
+        });
+        window.matchMedia('(max-width: 760px)').addEventListener('change', event => {
+            if (!event.matches) {
+                document.getElementById('portfolio-nav').classList.remove('show');
+                document.body.classList.remove('no-scroll');
+                document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+        async function openFullscreen(id) {
+            const viewer = document.getElementById(id);
+            if (viewer.requestFullscreen) {
+                try { await viewer.requestFullscreen(); }
+                catch (error) { console.warn('Fullscreen is unavailable:', error); }
+            }
+        }
+        async function exitFullscreen() {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                try { await document.exitFullscreen(); }
+                catch (error) { console.warn('Unable to exit fullscreen:', error); }
+            }
+        }
+        // When opened as a downloaded file, navigation links point to the existing live portfolio.
+        if (location.protocol === 'file:') {
+            const portfolio = 'https://projectpurepure.github.io/dev-portfolio/';
+            for (const link of document.querySelectorAll('[data-portfolio-link]')) {
+                link.href = new URL(link.getAttribute('href'), portfolio).href;
+            }
+        }
+    </script>
+</body>
+
+</html>

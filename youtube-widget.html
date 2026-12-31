@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Playlist Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#272130;background:#fff;font:15px/1.5 "Open Sans",Arial,sans-serif}a{color:inherit}button{font:inherit}main{max-width:1120px;margin:auto;padding:22px;display:grid;grid-template-columns:minmax(210px,34%) minmax(0,1fr);align-items:start;gap:26px}.summary{position:sticky;top:22px;background:#f5e8f7;border:1px solid #dfc7ea;border-radius:14px;padding:18px}.cover{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#9a75b5,#e8c1d8);border-radius:9px;overflow:hidden}.cover img{display:block;width:100%;height:100%;object-fit:cover}.cover-placeholder{color:white;font-size:42px;line-height:1}.summary h1{font-size:23px;line-height:1.25;margin:15px 0 8px;overflow-wrap:anywhere}.detail{font-size:13px;color:#6b5179;margin:0 0 12px;overflow-wrap:anywhere}.count{font-size:13px;color:#6b5179;margin:0 0 14px}.primary{display:flex;justify-content:center;align-items:center;gap:7px;padding:11px;background:#7545a5;color:white;border-radius:8px;text-decoration:none;font-weight:700}.primary:hover{background:#5e328a}.hint{font-size:12px;line-height:1.5;color:#624d6c;margin:12px 0 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #e9ddec}.toolbar h2{font-size:19px;margin:0;color:#55346d}.toolbar button{background:white;border:1px solid #d9c6e2;border-radius:7px;padding:7px 12px;color:#63419a;cursor:pointer}.toolbar button:disabled{opacity:.5;cursor:wait}#status{font-size:12px;color:#75677d;margin:9px 0 2px}.row{display:grid;grid-template-columns:23px minmax(90px,39%) minmax(0,1fr);align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #eee7f2;text-decoration:none;border-radius:7px}.row[href]:hover{background:#faf1fa}.number{text-align:center;color:#82758b;font-size:13px}.thumb{aspect-ratio:16/9;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#e6d6ed}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb-placeholder{font-size:24px;color:#79568f}.title{display:block;font-size:14px;font-weight:700;overflow-wrap:anywhere}.channel{display:block;font-size:12px;color:#6b6173;margin-top:5px}.external{margin-top:5px;font-size:11px;color:#72508b}.note{background:#fff9ed;color:#76591d;border:1px solid #f0d5a1;padding:9px 12px;border-radius:8px;font-size:12px;margin:0 0 10px}.note[hidden]{display:none}a:focus-visible,button:focus-visible{outline:3px solid #8d54be;outline-offset:3px}button[hidden]{display:none}
+@media(max-width:640px){main{grid-template-columns:1fr;padding:14px;gap:18px}.summary{position:static;display:grid;grid-template-columns:120px 1fr;gap:9px 13px;align-items:start}.cover{grid-row:1 / 4}.summary h1{font-size:19px;margin:0}.detail,.count{margin:0}.primary,.hint{grid-column:1/-1}.hint{margin:0}.row{grid-template-columns:18px minmax(92px,36%) minmax(0,1fr);gap:8px}.title{font-size:13px}}
+</style>
+<script type="text/javascript" nonce="c005c42e9dae4e559aa7d48ae76" src="//local.adguard.org?ts=1798736580142&amp;type=content-script&amp;dmn=chatgpt.com&amp;url=https%3A%2F%2Fchatgpt.com%2Fbackend-api%2Festuary%2Fcontent%3Fid%3Dfile_00000000b83c9212831844605c2d900f%26fn%3Dplaylist-gallery-preview.html%26cd%3Dattachment%26ts%3D499649%26p%3Dfs%26cid%3D1%26sig%3D3f5598386fcdc5ab07016fceb7e47f10bbe143794fa01a3e7af8d33ee2550eae%26v%3D0&amp;app=chrome.exe&amp;css=2&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script><script type="text/javascript" nonce="c005c42e9dae4e559aa7d48ae76" src="//local.adguard.org?ts=1798736580142&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script></head>
+<body>
+<main>
+  <aside class="summary" aria-label="Playlist information">
+    <div class="cover" id="cover"><span class="cover-placeholder" aria-hidden="true">♫</span></div>
+    <h1 id="playlist-title">Music Playlist</h1>
+    <p class="detail" id="owner"></p>
+    <p class="count" id="count">Playlist preview</p>
+    <a id="open-playlist" class="primary" href="https://www.youtube.com/playlist?list=PLmWXxzaUpWjunsHN10XXXGnOnbWccdORF" target="_blank" rel="noopener noreferrer">Open playlist on YouTube ↗</a>
+    <p class="hint">Videos open in a new tab so you can return to this playlist at any time.</p>
+  </aside>
+  <section aria-label="Playlist videos">
+    <div class="note" id="preview-note">Design preview · sample rows only. Add your restricted API key to display your actual videos.</div>
+    <div class="toolbar"><h2>Videos</h2><button type="button" id="refresh" hidden>Refresh</button></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="rows"></div>
+  </section>
+</main>
+<script>
+const API_KEY = "AIzaSyAdUHVt3iVloEXp0GeZEJy1kJZiQW097f8";
+const PLAYLIST_ID = "PLmWXxzaUpWjunsHN10XXXGnOnbWccdORF";
+const $ = id => document.getElementById(id);
+const demo = !API_KEY || API_KEY === "PASTE_YOUR_API_KEY_HERE";
+const playlistUrl = "https://www.youtube.com/playlist?list=" + encodeURIComponent(PLAYLIST_ID);
+$("open-playlist").href = playlistUrl;
+
+async function api(resource, params) {
+  const url = new URL("https://www.googleapis.com/youtube/v3/" + resource);
+  url.search = new URLSearchParams({...params, key:API_KEY});
+  const result = await fetch(url);
+  if(!result.ok) throw new Error("YouTube API error " + result.status + ". Check your API key, restrictions, quota and playlist visibility.");
+  return result.json();
+}
+async function getItems(){
+  let token = "";
+  const items=[];
+  do{
+    const params = {part:"snippet",playlistId:PLAYLIST_ID,maxResults:"50"};
+    if(token) params.pageToken=token;
+    const data = await api("playlistItems",params);
+    items.push(...data.items);
+    token=data.nextPageToken || "";
+  }while(token);
+  return items;
+}
+function thumb(s){
+  return s?.thumbnails?.high?.url || s?.thumbnails?.medium?.url || s?.thumbnails?.default?.url;
+}
+function element(tag,className,text){
+  const e=document.createElement(tag); e.className=className; if(text!==undefined)e.textContent=text; return e;
+}
+function row(item,i,preview=false){
+  const s=item.snippet;
+  const id=s?.resourceId?.videoId;
+  const hasVideo = !preview && id && thumb(s);
+  const link = element(hasVideo?"a":"div","row");
+  if(hasVideo){
+    link.href="https://www.youtube.com/watch?v="+encodeURIComponent(id)+"&list="+encodeURIComponent(PLAYLIST_ID);
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.setAttribute("aria-label",s.title+" — watch on YouTube in a new tab");
+  }
+  link.append(element("span","number",String(i+1)));
+  const imageBox=element("span","thumb");
+  if(hasVideo){
+    const img=document.createElement("img");img.src=thumb(s);img.alt="";img.loading="lazy";imageBox.append(img);
+  }else{
+    const placeholder=element("span","thumb-placeholder","▶");placeholder.setAttribute("aria-hidden","true");imageBox.append(placeholder);
+  }
+  link.append(imageBox);
+  const info=element("span","video-info");
+  info.append(element("span","title",s.title),element("span","channel",preview?"Sample channel":s.videoOwnerChannelTitle || s.channelTitle || ""));
+  if(hasVideo)info.append(element("span","external","Watch on YouTube ↗"));
+  link.append(info);
+  return link;
+}
+function display(items,preview=false){
+  const fragment=document.createDocumentFragment();
+  items.forEach((item,i)=>fragment.append(row(item,i,preview)));
+  $("rows").replaceChildren(fragment);
+  $("count").textContent=preview?"Sample layout":items.length+" videos";
+  $("status").textContent=preview?"":items.length?"":"No available videos.";
+}
+async function load(){
+  if(demo){
+    display(Array.from({length:5},(_,i)=>({snippet:{title:"Sample video title "+(i+1)}})),true);
+    return;
+  }
+  $("preview-note").hidden=true;
+  $("refresh").hidden=false;
+  $("refresh").disabled=true;
+  $("status").textContent="Loading playlist…";
+  try{
+    const [meta,items] = await Promise.all([
+      api("playlists",{part:"snippet",id:PLAYLIST_ID}),
+      getItems()
+    ]);
+    const s=meta.items?.[0]?.snippet;
+    if(s){
+      $("playlist-title").textContent=s.title;
+      $("owner").textContent=s.channelTitle;
+    }
+    const available=items.filter(item=>item.snippet?.resourceId?.videoId && thumb(item.snippet) && !["Private video","Deleted video"].includes(item.snippet.title));
+    const coverUrl=thumb(s)||thumb(available[0]?.snippet);
+    if(coverUrl){
+      const img=document.createElement("img");img.src=coverUrl;img.alt="Playlist cover";$("cover").replaceChildren(img);
+    }
+    display(available);
+  }catch(e){
+    $("status").textContent=e.message;
+  }finally{
+    $("refresh").disabled=false;
+  }
+}
+$("refresh").addEventListener("click",load);
+load();
+</script>
+</body>
+</html>
